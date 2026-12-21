@@ -23,6 +23,7 @@ jobs:
           mkdir -p site
           curl -fL -o site/phase1a.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase1a/game-phase1a.html
           curl -fL -o site/phase1b.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase1b/game-phase1b.html
+          curl -fL -o site/phase2.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase2/game-phase2.html
           cp site/phase1b.html site/index.html
           ls -la site
       - uses: actions/configure-pages@v5
