@@ -21,8 +21,8 @@ jobs:
       - name: Fetch demo file from release
         run: |
           mkdir -p site
-          curl -fL -o site/alepo-demo-v2.html https://github.com/samskatim-dev/alepo-demo/releases/download/v1/alepo-demo-v2.html
-          cp site/alepo-demo-v2.html site/index.html
+          curl -fL -o site/phase1a.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase1a/game-phase1a.html
+          cp site/phase1a.html site/index.html
           ls -la site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
