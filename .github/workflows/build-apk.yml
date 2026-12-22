@@ -16,6 +16,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,11 +28,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          SDK="$ANDROID_SDK_ROOT"
+          if [ ! -d "$SDK" ]; then SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"; fi
+          echo "Android SDK at $SDK"
+          ls "$SDK" || true
+          SDKM=$(find "$SDK" -path '*/cmdline-tools/*/bin/sdkmanager' 2>/dev/null | sort | tail -1)
+          echo "sdkmanager: $SDKM"
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
+            "$SDKM" --sdk_root="$SDK" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          fi
+          ls "$SDK/platforms" "$SDK/build-tools" || true
       - name: Fetch game into www
         run: |
           mkdir -p apk/www
