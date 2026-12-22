@@ -39,6 +39,21 @@ jobs:
           curl -fL -o site/phase13.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase13/game-phase13.html
           curl -fL -o site/phase14.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase14/game-phase14.html
           cp site/phase14.html site/index.html
+          mkdir -p site/icons
+          cp pwa/manifest.json site/manifest.json
+          cp pwa/sw.js site/sw.js
+          pip install --quiet pillow
+          python3 pwa/make_icon.py 192 site/icons/icon-192.png
+          python3 pwa/make_icon.py 512 site/icons/icon-512.png
+          python3 - <<'PY2'
+          import io
+          p = 'site/index.html'
+          s = io.open(p, encoding='utf-8').read()
+          if 'rel="manifest"' not in s and '</head>' in s:
+              add = '<link rel="manifest" href="manifest.json">\n<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>\n'
+              s = s.replace('</head>', add + '</head>', 1)
+              io.open(p, 'w', encoding='utf-8').write(s)
+          PY2
           ls -la site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

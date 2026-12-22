@@ -1,0 +1,11 @@
+{
+  "appId": "com.samskati.syriawar",
+  "appName": "حرب سوريا",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#15120f"
+  }
+}
