@@ -44,9 +44,9 @@ jobs:
       - name: Fetch game into www
         run: |
           mkdir -p apk/www
-          curl -fL --retry 3 -o apk/www/index.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase20/game-phase20.html
+          curl -fL --retry 3 -o apk/www/index.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase21/game-phase21.html
           ls -la apk/www
-          test "$(stat -c%s apk/www/index.html)" = "64992164"
+          test "$(stat -c%s apk/www/index.html)" = "65028327"
       - name: Install Capacitor deps
         working-directory: apk
         run: npm install --no-audit --no-fund
