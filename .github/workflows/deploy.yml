@@ -28,7 +28,6 @@ jobs:
           curl -fL -o site/phase3.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase3/game-phase3.html
           curl -fL -o site/phase4.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase4/game-phase4.html
           curl -fL -o site/phase5.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase5/game-phase5.html
-          curl -fL -o site/phase5b.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase5b/game-phase5b.html
           curl -fL -o site/phase5c.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase5c/game-phase5c.html
           curl -fL -o site/phase6.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase6/game-phase6.html
           curl -fL -o site/phase7.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase7/game-phase7.html
