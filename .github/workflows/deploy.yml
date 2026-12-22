@@ -31,7 +31,8 @@ jobs:
           curl -fL -o site/phase5c.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase5c/game-phase5c.html
           curl -fL -o site/phase6.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase6/game-phase6.html
           curl -fL -o site/phase7.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase7/game-phase7.html
-          cp site/phase7.html site/index.html
+          curl -fL -o site/phase8.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase8/game-phase8.html
+          cp site/phase8.html site/index.html
           ls -la site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
