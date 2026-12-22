@@ -40,7 +40,8 @@ jobs:
           curl -fL -o site/phase14.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase14/game-phase14.html
           curl -fL -o site/phase15.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase15/game-phase15.html
           curl -fL -o site/phase16.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase16/game-phase16.html
-          cp site/phase16.html site/index.html
+          curl -fL -o site/phase17.html https://github.com/samskatim-dev/alepo-demo/releases/download/v2-phase17/game-phase17.html
+          cp site/phase17.html site/index.html
           mkdir -p site/icons
           cp pwa/manifest.json site/manifest.json
           cp pwa/sw.js site/sw.js
